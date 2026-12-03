@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /partner/
+
+Disallow: /track-booking
+
+Sitemap: https://illam360.in/sitemap.xml

@@ -1,0 +1,9 @@
+/* Dialog used by both the public booking pop-up and the portals. */
+.dlg{position:fixed;inset:0;background:rgba(10,26,49,.6);z-index:100;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));overflow-y:auto}
+.dlg-box{background:#fff;color:#142D4E;border-radius:16px;width:100%;max-width:560px;margin-block:auto;font:400 14px/1.5 'Poppins','Segoe UI',system-ui,sans-serif}
+.dlg-box.wide{max-width:760px}
+.dlg-h{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.2rem;border-bottom:1px solid #e3e8ef}
+.dlg-h h2{font-size:1.05rem;margin:0}
+.dlg-b{padding:1.2rem}
+.dlg-x{border:0;background:#EAF1FB;color:#142D4E;width:32px;height:32px;border-radius:50%;font-size:1.2rem;cursor:pointer}
+.dlg-b .actions{display:flex;gap:.6rem;justify-content:flex-end;flex-wrap:wrap;margin-top:.8rem}
