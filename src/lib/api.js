@@ -22,7 +22,13 @@ async function call(path, { method = 'GET', body, role } = {}) {
 }
 export async function api(path, opts) {
   const res = await call(path, opts);
-  let data = null; try { data = await res.json(); } catch { /* empty body */ }
+  const contentType = res.headers.get('content-type') || '';
+  if (!/\bjson\b/i.test(contentType)) {
+    throw new Error('The API returned a web page instead of data. Set VITE_API_URL to your Render API URL ending in /api.');
+  }
+  let data;
+  try { data = await res.json(); }
+  catch { throw new Error('The API returned an invalid response. Check the Render service and try again.'); }
   if (!res.ok) throw new Error((data && data.error) || 'Something went wrong. Please try again.');
   return data;
 }

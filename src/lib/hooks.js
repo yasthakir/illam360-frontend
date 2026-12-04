@@ -29,7 +29,11 @@ export function useAreas() {
   const [error, setError] = useState('');
   useEffect(() => {
     let live = true;
-    api('/areas').then((a) => { areaCache = a; if (live) setAreas(a); }).catch((e) => live && setError(e.message));
+    api('/areas').then((a) => {
+      if (!Array.isArray(a)) throw new Error('The API returned an invalid service areas list.');
+      areaCache = a;
+      if (live) { setAreas(a); setError(''); }
+    }).catch((e) => live && setError(e.message));
     return () => { live = false; };
   }, []);
   return { areas, error };
