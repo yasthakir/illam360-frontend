@@ -11,6 +11,7 @@ import { svcImg } from '../../assets/images.js';
 import { SERVICES, bySlug } from '../../data/services.js';
 import { FAQS, STEPS, WHY, PACKAGES } from '../../data/content.js';
 import { SITE } from '../../config.js';
+import { Localized } from '../../lib/i18n.jsx';
 
 const faqLd = (list) => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: list.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
 
@@ -18,7 +19,7 @@ const faqLd = (list) => ({ '@context': 'https://schema.org', '@type': 'FAQPage',
 export function Page({ title, description, path, h1, lead, crumbs = [], cta = true, noindex, jsonld, children }) {
   useSeo({ title, description, path, noindex, jsonld });
   return (
-    <>
+    <Localized><>
       <main id="top">
         <section className="pagehero"><div className="wrap">
           <nav className="crumbs" aria-label="Breadcrumb"><Link to="/">Home</Link>{crumbs.map(([l, to]) => <span key={l}> / {to ? <Link to={to}>{l}</Link> : l}</span>)}</nav>
@@ -27,17 +28,17 @@ export function Page({ title, description, path, h1, lead, crumbs = [], cta = tr
         {children}
       </main>
       {cta && <CtaBand />}
-    </>
+    </></Localized>
   );
 }
-export const Sec = ({ alt, children }) => <section className={'sec' + (alt ? ' alt' : '')}><div className="wrap">{children}</div></section>;
-export const Acc = ({ list }) => <div className="acc">{list.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>;
+export const Sec = ({ alt, children }) => <Localized><section className={'sec' + (alt ? ' alt' : '')}><div className="wrap">{children}</div></section></Localized>;
+export const Acc = ({ list }) => <Localized><div className="acc">{list.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></Localized>;
 
 /* ---------- services ---------- */
-const SCard = ({ s }) => <Link className="scard" to={'/services/' + s.slug}>{s.img ? <img src={svcImg(s.img)} alt={s.name} loading="lazy" /> : <span className="sic"><Ic id={s.icon} /></span>}<div><h3>{s.name}</h3><p>{s.blurb}</p><b>Book now →</b></div></Link>;
+const SCard = ({ s }) => <Localized><Link className="scard" to={'/services/' + s.slug}>{s.img ? <img src={svcImg(s.img)} alt={s.name} loading="lazy" /> : <span className="sic"><Ic id={s.icon} /></span>}<div><h3>{s.name}</h3><p>{s.blurb}</p><b>Book now →</b></div></Link></Localized>;
 export function Services() {
   return (
-    <Page title="All Home Services in Tirunelveli | ILLAM360" description="AC installation and service, washing machine, fridge, inverter, water filter, gas stove, plumbing, carpenter, painting, cleaning, mason work, electricians and more in Tirunelveli." path="/services" h1="All Home Services" lead="20 services for every home need in Tirunelveli." crumbs={[['Services']]}>
+    <Page title="All Home Services in Tirunelveli | ILLAM360" description="AC installation and service, washing machine, fridge, inverter, water filter, gas stove, plumbing, carpenter, painting, cleaning, mason work, electricians and more in Tirunelveli." path="/services" h1="All Home Services" lead="22 services for every home need in Tirunelveli." crumbs={[['Services']]}>
       <Sec><div className="sgrid">{SERVICES.map((s) => <SCard key={s.slug} s={s} />)}</div></Sec>
     </Page>
   );
@@ -132,13 +133,13 @@ export function Contact() {
     setBusy(false);
   };
   return (
-    <Page title="Contact ILLAM360 | Tirunelveli Home Services" description="Contact ILLAM360 by phone, WhatsApp or email, or send an enquiry. Serving Tirunelveli and nearby areas." path="/contact" h1="Contact Us" lead="We are happy to help." crumbs={[['Contact']]}>
+    <Page title="Contact ILLAM360 | Tirunelveli Home Services" description="Call ILLAM360 or send an enquiry. Serving Tirunelveli and nearby areas." path="/contact" h1="Contact Us" lead="We are happy to help." crumbs={[['Contact']]}>
       <Sec><div className="cols">
         <form className="pagef box" onSubmit={go} noValidate><h3>Send an enquiry</h3>
           <div className="r2"><label htmlFor="e-name">Name<input id="e-name" value={v.name} onChange={set('name')} required /></label><label htmlFor="e-phone">Mobile number<input id="e-phone" type="tel" inputMode="numeric" value={v.phone} onChange={set('phone')} required /></label></div>
           <label htmlFor="e-msg">Message<textarea id="e-msg" value={v.message} onChange={set('message')} required /></label><button className="btn btn-o" type="submit" disabled={busy}>{busy ? 'Sending...' : 'Send enquiry'}</button>{m && <p className="res" role="status">{m.ok || m.err}</p>}</form>
         <aside className="box"><h3>Get in touch</h3><ul className="ticks no" style={{ gap: '.8rem' }}>
-          {SITE.phone && <li>Phone: <b>{SITE.phone}</b></li>}{SITE.whatsapp && <li>WhatsApp: <b>{SITE.whatsapp}</b></li>}{SITE.email && <li>Email: <b>{SITE.email}</b></li>}{SITE.hours && <li>Hours: <b>{SITE.hours}</b></li>}<li>Area: Tirunelveli and nearby</li></ul>
+          {SITE.phone && <li>Phone: <b><a href={'tel:' + SITE.phone}>{SITE.phone}</a></b></li>}{SITE.email && <li>Email: <b>{SITE.email}</b></li>}{SITE.hours && <li>Hours: <b>{SITE.hours}</b></li>}<li>Area: Tirunelveli and nearby</li></ul>
           <p className="muted" style={{ marginTop: '1rem' }}>Want to join us as a technician? <Link to="/be-a-member">Be a Member</Link>.</p></aside>
       </div></Sec>
     </Page>

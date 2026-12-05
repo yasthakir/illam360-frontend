@@ -6,15 +6,17 @@ import { post } from '../lib/api.js';
 import { useAreas } from '../lib/hooks.js';
 import { SERVICES } from '../data/services.js';
 import { today } from '../lib/format.js';
+import { Localized, useLanguage } from '../lib/i18n.jsx';
 
 const Ctx = createContext(() => {});
 export const useBooking = () => useContext(Ctx);
 export function BookingProvider({ children }) {
   const [open, setOpen] = useState(false);
+  const { t } = useLanguage();
   return (
     <Ctx.Provider value={() => setOpen(true)}>
       {children}
-      {open && <Modal title="Book a Service" wide onClose={() => setOpen(false)}><p className="muted">Tell us what needs fixing. We assign a trusted technician and keep you updated by email.</p><BookingForm compact /></Modal>}
+      {open && <Modal title={t('Book a Service')} wide onClose={() => setOpen(false)}><Localized><p className="muted">Tell us what needs fixing. We assign a trusted technician and keep you updated by email.</p></Localized><BookingForm compact /></Modal>}
     </Ctx.Provider>
   );
 }
@@ -22,14 +24,14 @@ export function BookingProvider({ children }) {
 const mapSrc = (area) => 'https://www.google.com/maps?q=' + encodeURIComponent((area ? area + ', ' : '') + 'Tirunelveli, Tamil Nadu, India') + '&output=embed';
 /** Google Map that moves to the chosen area. Clicking an area chip selects it. */
 export function AreaMap({ areas, value, onPick, height = 260 }) {
-  return (
+  return <Localized>
     <div className="areamap">
       <iframe title={'Map of ' + (value || 'Tirunelveli')} src={mapSrc(value)} loading="lazy" referrerPolicy="no-referrer-when-downgrade" style={{ height }} />
       <div className="mapbar"><span>{value ? <>Selected: <b>{value}</b></> : 'Tap an area to see it on the map'}</span>
         <a href={'https://www.google.com/maps/search/' + encodeURIComponent((value ? value + ', ' : '') + 'Tirunelveli')} target="_blank" rel="noopener noreferrer">Open in Google Maps</a></div>
       {areas.length > 0 && <ul className="chips pick" aria-label="Tirunelveli areas">{areas.map((a) => <li key={a.id}><button type="button" aria-pressed={value === a.name} className={value === a.name ? 'on' : ''} onClick={() => onPick(a.name)}>{a.name}</button></li>)}</ul>}
     </div>
-  );
+  </Localized>;
 }
 
 const empty = { service: '', area: '', problem: '', address: '', landmark: '', date: '', time: 'Morning (9 am to 12 pm)', name: '', phone: '', email: '' };
@@ -51,11 +53,11 @@ export function BookingForm({ compact }) {
     setBusy(false);
   };
   const st = (k) => (bad[k] ? { borderColor: '#d6453d' } : undefined);
-  return (
+  return <Localized>
     <form className={compact ? 'f' : 'pagef box'} onSubmit={submit} noValidate>
       <div className="r2">
         <label htmlFor="f-service">Service<select id="f-service" value={v.service} onChange={set('service')} style={st('service')} required><option value="">Select a service</option>{SERVICES.map((s) => <option key={s.slug} value={s.slug}>{s.name}</option>)}</select></label>
-        <label htmlFor="f-area">Area<select id="f-area" value={v.area} onChange={set('area')} style={st('area')} required><option value="">Select area</option>{areas.map((a) => <option key={a.id}>{a.name}</option>)}</select></label>
+        <label htmlFor="f-area">Area<select id="f-area" value={v.area} onChange={set('area')} style={st('area')} required><option value="">Select area</option>{areas.map((a) => <option key={a.id} value={a.name}>{a.name}</option>)}</select></label>
       </div>
       {areaErr && <p className="res" role="alert">{areaErr}</p>}
       <AreaMap areas={areas} value={v.area} onPick={(name) => setV((s) => ({ ...s, area: name }))} height={compact ? 200 : 260} />
@@ -74,5 +76,5 @@ export function BookingForm({ compact }) {
       <button className="btn btn-o" type="submit" disabled={busy}>{busy ? 'Booking...' : 'Confirm Book Service'}</button>
       {msg && <p className="res" id="formMsg" role="status">{msg.err ? msg.err : (<><b>Booking received.</b> Your booking ID is <span className="mono">{msg.id}</span>. We sent the details to {msg.email}.<br /><Link to="/customer">Track this booking</Link></>)}</p>}
     </form>
-  );
+  </Localized>;
 }

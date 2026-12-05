@@ -8,9 +8,10 @@ import { CtaBand } from '../../components/SiteLayout.jsx';
 import { IMG, svcImg } from '../../assets/images.js';
 import { SERVICES, FEATURED, POPULAR, bySlug } from '../../data/services.js';
 import { FAQS, STEPS, WHY, PACKAGES } from '../../data/content.js';
+import { Localized } from '../../lib/i18n.jsx';
 
 export const LOCAL_BUSINESS = {
-  '@context': 'https://schema.org', '@type': 'HomeAndConstructionBusiness', name: 'ILLAM360', url: 'https://illam360.in/', slogan: 'Your Home. Our Responsibility.',
+  '@context': 'https://schema.org', '@type': 'HomeAndConstructionBusiness', name: 'ILLAM360', url: 'https://www.illam360.com/', telephone: '+917904627821', slogan: 'Your Home. Our Responsibility.',
   description: 'All-in-one home services in Tirunelveli: AC, plumbing, electricians, carpenter, painting, cleaning, appliance repair and more.',
   areaServed: { '@type': 'City', name: 'Tirunelveli' }, address: { '@type': 'PostalAddress', addressLocality: 'Tirunelveli', addressRegion: 'Tamil Nadu', addressCountry: 'IN' },
   hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Home services', itemListElement: SERVICES.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name } })) },
@@ -19,13 +20,13 @@ const FAQ_LD = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntit
 const SAMPLE = [['Customer name', 'Tirunelveli'], ['Customer name', 'Palayamkottai'], ['Customer name', 'Melapalayam']];
 
 export function ReviewCard({ r }) {
-  return <article className="rc"><span className="av">{r.name.charAt(0)}</span><div><h4>{r.name}</h4><small>{r.area}{r.service ? ' · ' + r.service : ''}</small><span className="stars" aria-label={r.rating + ' stars'}>{'★★★★★'.slice(0, r.rating)}</span></div><q>{r.text}</q></article>;
+  return <Localized><article className="rc"><span className="av">{r.name.charAt(0)}</span><div><h4>{r.name}</h4><small>{r.area}{r.service ? ' · ' + r.service : ''}</small><span className="stars" aria-label={r.rating + ' stars'}>{'★★★★★'.slice(0, r.rating)}</span></div><q>{r.text}</q></article></Localized>;
 }
 function Reviews() {
   const ref = useRef(null), st = useFetch('/reviews');
   const rv = st.data || [];
   const scroll = (d) => ref.current && ref.current.scrollBy({ left: d * 320, behavior: 'smooth' });
-  return (
+  return <Localized>
     <section className="rev" id="reviews" aria-labelledby="rev-h">
       <div><h2 id="rev-h">What Our Customers Say</h2><p className="s">Real stories from happy homeowners</p>{!rv.length && !st.loading && <span className="sample">Sample layout. Reviews appear here after the admin approves them.</span>}</div>
       <div>
@@ -37,14 +38,14 @@ function Reviews() {
         </div>
       </div>
     </section>
-  );
+  </Localized>;
 }
 
 export default function Home() {
   const openBooking = useBooking(), { areas } = useAreas(), [more, setMore] = useState(true);
   useSeo({ title: 'ILLAM360 | Every Home Need. One Trusted Place.', description: 'ILLAM360 brings trusted professionals to your doorstep in Tirunelveli: AC installation and service, plumbing, electricians, carpenter, painting, house and bathroom deep cleaning, washing machine, fridge and more.', path: '/', jsonld: [LOCAL_BUSINESS, FAQ_LD] });
   const featured = FEATURED.map(bySlug), others = SERVICES.filter((s) => !FEATURED.includes(s.slug));
-  return (
+  return <Localized>
     <main id="top">
       <section className="hero" aria-labelledby="hero-h">
         <div className="hero-img"><img src={IMG.hero} alt="A happy family in front of a modern home" width="668" height="286" /></div>
@@ -126,5 +127,5 @@ export default function Home() {
       </div>
       <CtaBand />
     </main>
-  );
+  </Localized>;
 }

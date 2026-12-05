@@ -8,7 +8,7 @@ export const FAQS = [
   ['How do I pay?', 'The technician explains the charges before starting work. Payment is recorded by ILLAM360 after the job is done.'],
 ];
 export const STEPS = [
-  ['search', 'Choose a Service', 'Choose Service', 'Pick from 20 home services'],
+  ['search', 'Choose a Service', 'Choose Service', 'Pick from 22 home services'],
   ['cal', 'Book an Appointment', 'Book Online', 'Select your area, date & time'],
   ['worker', 'Relax & Let Us Handle', 'Relax & Let Us Handle', 'A verified expert is assigned'],
   ['done', 'Enjoy a Happy Home', 'Enjoy Your Happy Home', 'Review and close the job'],

@@ -4,6 +4,7 @@ import { post } from '../../lib/api.js';
 import { useAreas } from '../../lib/hooks.js';
 import { Page, Sec } from './Pages.jsx';
 import { SERVICES } from '../../data/services.js';
+import { Localized } from '../../lib/i18n.jsx';
 
 const blank = { name: '', phone: '', email: '', age: '', gender: '', address: '', area: '', experienceYears: '', experienceDetails: '', previousWork: '', languages: '', availability: 'Full time', ownTools: 'Yes', about: '' };
 
@@ -24,7 +25,7 @@ export default function BeMember() {
     catch (x) { setMsg(x.message); }
     setBusy(false);
   };
-  return (
+  return <Localized>
     <Page title="Be a Member | Join ILLAM360 as a Service Partner" description="Technicians, helpers and home service professionals in Tirunelveli: apply to join ILLAM360, tell us your experience and services, and get job requests near you." path="/be-a-member" h1="Be a Member" lead="Join ILLAM360 and get home service jobs in your area." crumbs={[['Be a Member']]} cta={false}>
       <Sec><div className="cols">
         {done ? (
@@ -39,7 +40,7 @@ export default function BeMember() {
             <div className="r2"><label htmlFor="m-email">Email *<input id="m-email" type="email" value={v.email} onChange={set('email')} autoComplete="email" placeholder="you@gmail.com" /></label>
               <label htmlFor="m-age">Age<input id="m-age" type="number" min="18" max="70" value={v.age} onChange={set('age')} /></label></div>
             <div className="r2"><label htmlFor="m-gender">Gender<select id="m-gender" value={v.gender} onChange={set('gender')}><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select></label>
-              <label htmlFor="m-area">Your home area *<select id="m-area" value={v.area} onChange={set('area')}><option value="">Select area</option>{areas.map((a) => <option key={a.id}>{a.name}</option>)}</select></label></div>
+              <label htmlFor="m-area">Your home area *<select id="m-area" value={v.area} onChange={set('area')}><option value="">Select area</option>{areas.map((a) => <option key={a.id} value={a.name}>{a.name}</option>)}</select></label></div>
             <label htmlFor="m-address">Full address *<textarea id="m-address" value={v.address} onChange={set('address')} autoComplete="street-address" /></label>
             <div className="r2"><label htmlFor="m-exp">Years of experience * (0 if fresher)<input id="m-exp" type="number" min="0" max="60" value={v.experienceYears} onChange={set('experienceYears')} /></label>
               <label htmlFor="m-prev">Last place you worked<input id="m-prev" value={v.previousWork} onChange={set('previousWork')} placeholder="Company, shop or self-employed" /></label></div>
@@ -59,5 +60,5 @@ export default function BeMember() {
           <p className="muted" style={{ marginTop: '1rem' }}>Already a member? <Link to="/partner">Partner login</Link></p></aside>
       </div></Sec>
     </Page>
-  );
+  </Localized>;
 }

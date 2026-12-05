@@ -1,5 +1,6 @@
 import { useEffect, useState, useCallback, useSyncExternalStore } from 'react';
 import { api, session } from './api.js';
+import defaultAreaNames from '../data/defaultAreas.json';
 
 /** GET a path and keep {data, loading, error, reload}. */
 export function useFetch(path, role) {
@@ -24,15 +25,17 @@ export function useSession(role) {
 
 /** Public list of service areas (managed by the admin). Cached for the page session. */
 let areaCache = null;
+const defaultAreas = defaultAreaNames.map((name, index) => ({ id: `default-${index}`, name }));
 export function useAreas() {
-  const [areas, setAreas] = useState(areaCache || []);
+  const [areas, setAreas] = useState(areaCache || defaultAreas);
   const [error, setError] = useState('');
   useEffect(() => {
     let live = true;
     api('/areas').then((a) => {
       if (!Array.isArray(a)) throw new Error('The API returned an invalid service areas list.');
-      areaCache = a;
-      if (live) { setAreas(a); setError(''); }
+      const availableAreas = a.length ? a : defaultAreas;
+      areaCache = availableAreas;
+      if (live) { setAreas(availableAreas); setError(''); }
     }).catch((e) => live && setError(e.message));
     return () => { live = false; };
   }, []);

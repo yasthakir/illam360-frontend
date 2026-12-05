@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
-export const DOMAIN = 'https://illam360.in';
+import { useLanguage } from './i18n.jsx';
+export const DOMAIN = 'https://www.illam360.com';
 function setMeta(attr, key, value) {
   let el = document.head.querySelector(`meta[${attr}="${key}"]`);
   if (!el) { el = document.createElement('meta'); el.setAttribute(attr, key); document.head.appendChild(el); }
@@ -7,10 +8,14 @@ function setMeta(attr, key, value) {
 }
 /** Sets title, description, canonical, Open Graph and optional JSON-LD for the current page. */
 export function useSeo({ title, description, path = '/', jsonld, noindex }) {
+  const { language, t } = useLanguage();
   useEffect(() => {
-    document.title = title;
-    setMeta('name', 'description', description || '');
-    setMeta('property', 'og:title', title); setMeta('property', 'og:description', description || ''); setMeta('property', 'og:url', DOMAIN + path);
+    const pageTitle = t(title);
+    const pageDescription = t(description || '');
+    document.documentElement.lang = language;
+    document.title = pageTitle;
+    setMeta('name', 'description', pageDescription);
+    setMeta('property', 'og:title', pageTitle); setMeta('property', 'og:description', pageDescription); setMeta('property', 'og:url', DOMAIN + path);
     setMeta('name', 'robots', noindex ? 'noindex,nofollow' : 'index,follow');
     let c = document.head.querySelector('link[rel="canonical"]');
     if (!c) { c = document.createElement('link'); c.rel = 'canonical'; document.head.appendChild(c); }
@@ -19,5 +24,5 @@ export function useSeo({ title, description, path = '/', jsonld, noindex }) {
     (jsonld ? [].concat(jsonld) : []).forEach((o) => {
       const s = document.createElement('script'); s.type = 'application/ld+json'; s.dataset.seo = '1'; s.textContent = JSON.stringify(o); document.head.appendChild(s);
     });
-  }, [title, description, path, noindex, JSON.stringify(jsonld || null)]);
+  }, [title, description, path, noindex, language, t, JSON.stringify(jsonld || null)]);
 }

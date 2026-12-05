@@ -3,17 +3,18 @@ import { Link } from '../../lib/router.jsx';
 import { post } from '../../lib/api.js';
 import { Page, Sec } from '../public/Pages.jsx';
 import { fdate } from '../../lib/format.js';
+import { Localized } from '../../lib/i18n.jsx';
 
 const kind = (s) => (/^Done/.test(s) ? 'ok' : /Not accepted|Cancelled/.test(s) ? 'bad' : /Waiting|Not assigned/.test(s) ? 'warn' : '');
 function Complaint({ b, creds }) {
   const [open, setOpen] = useState(false), [subject, setSubject] = useState(''), [message, setMessage] = useState(''), [msg, setMsg] = useState('');
   const go = async (e) => { e.preventDefault(); try { await post('/customer/complaint', { ...creds, bookingId: b.bookingId, subject, message }); setMsg('Complaint sent. Our team will contact you.'); setOpen(false); setMessage(''); } catch (x) { setMsg(x.message); } };
-  return (
+  return <Localized>
     <div>
       <button type="button" className="linkbtn" onClick={() => setOpen(!open)}>Raise a complaint</button>{msg && <span className="muted"> {msg}</span>}
       {open && <form className="pagef" onSubmit={go} noValidate style={{ marginTop: '.6rem' }}><label>Subject<input value={subject} onChange={(e) => setSubject(e.target.value)} /></label><label>Details<textarea value={message} onChange={(e) => setMessage(e.target.value)} /></label><button className="btn btn-o" type="submit">Send complaint</button></form>}
     </div>
-  );
+  </Localized>;
 }
 /** Customer panel: no password. Customers see their bookings with the mobile number and email used while booking. */
 export default function Customer() {
