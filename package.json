@@ -5,8 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
-    "build:seo": "vite build && node scripts/prerender.mjs",
+    "generate:sitemap": "node scripts/generate-sitemap.mjs",
+    "build": "npm run generate:sitemap && vite build",
+    "build:seo": "npm run build && node scripts/prerender.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
